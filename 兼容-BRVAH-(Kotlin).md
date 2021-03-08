@@ -1,0 +1,29 @@
+在不影响原有的功能的情况下，直接兼容使用上 ViewBinding。
+
+添加依赖：
+
+```gradle
+implementation 'com.dylanc:viewbinding-brvah-ktx:1.1.0-alpha4'
+```
+
+在适配器重写创建 BaseViewHolder 的方法，创建对象时调用 withBinding() 方法使其伴随一个 binding 对象。然后就能通过 holder.getViewBinding() 来使用 ViewBinding 了。
+
+```kotlin
+class FooAdapter : BaseQuickAdapter<Foo, BaseViewHolder>(R.layout.item_foo) {
+
+  override fun createBaseViewHolder(view: View): BaseViewHolder {
+    return super.createBaseViewHolder(view).withBinding { ItemFooBinding.bind(it) }
+  }
+
+  override fun convert(holder: BaseViewHolder, item: Foo) {
+    holder.getViewBinding<ItemFooBinding>()
+      .apply {
+        tvFoo.text = item.value
+      }
+  }
+}
+```
+
+还可以另外封装一个 `BaseBindingQuickAdapter` 基类进行使用，这里已有[使用反射](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Kotlin)#baserecyclerviewadapterhelper)和[不使用反射](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Kotlin)#baserecyclerviewadapterhelper-1)的基类代码供大家拷贝使用。
+
+ps：查看 BRVAH 源码可得知原本在创建 ViewHolder 时有使用反射，所以用反射进行封装只是替换了反射的内容，在性能上和原来一样。
