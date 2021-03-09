@@ -1,4 +1,8 @@
-让大家用最少的代码改造自己的基类，从而使用上 ViewBinding。因为大家的基类封装方式各式各样，所以下面会讲改造步骤和核心的改造代码，主要都是把 binding 对象封装在基类里替换掉原来的布局 id。
+Kotlin | [Java](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Java))
+
+下面会带着大家用最少的代码改造自己的基类使其用上 ViewBinding。因为大家的基类封装方式各式各样，所以下面会讲改造步骤和核心的改造代码，主要都是把 binding 对象封装在基类里替换掉原来的布局 id。
+
+提供了使用反射和不使用反射的两种封装思路，后者需要在构造函数多传一个方法参数，使用的代码会更长。而且代码阅读性也更差，绝大多数人不知道为什么要这么来写。大家可以对比两者的用法后进行选择。个人更推荐用反射的方式封装改造，多一次反射的性能损耗可以忽略不计。
 
 ## 使用反射
 
@@ -82,37 +86,6 @@ class HomeFragment: BaseBindingFragment<FragmentHomeBinding>() {
 }
 ```
 
-### Dialog
-
-Dialog 基类的核心改造代码：
-
-```kotlin
-abstract class BaseBindingDialog<VB : ViewBinding>(context: Context, themeResId: Int = 0)
-  : Dialog(context, themeResId) {
-
-  lateinit var binding: VB
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    binding = inflateBindingWithGeneric(layoutInflater)
-    setContentView(binding.root)
-  }
-}
-```
-
-Dialog 基类改造后的使用示例：
-
-```kotlin
-class LoadingDialog(context: Context) : BaseBindingDialog<DialogLoadingBinding>(context) {
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    binding.apply {
-      tvMessage.text = "Wait a minute..."
-    }
-  }
-}
-```
-
 ### Adapter
 
 下面提供两个适配器开源库的封装改造示例，如果你有在用这两个库，可以直接拷贝去用。如果是自己封装的适配器基类，可参考下面封装的思路进行改造。
@@ -174,7 +147,6 @@ class FooViewDelegate : BindingViewDelegate<Foo, ItemFooBinding>() {
 
 ## 不使用反射
 
-与使用反射不同的是，需要在构造函数多传一个方法参数，使用的代码会更长。代码阅读性也更差，绝大多数人不知道为什么要这么来写，个人更推荐用反射的方式封装改造。
 
 改造的核心步骤：
 
@@ -250,44 +222,6 @@ class HomeFragment: BaseBindingFragment<FragmentHomeBinding>() {
     super.onViewCreated(view, savedInstanceState)
     binding.apply {
       tvHelloWorld.text = "Hello Android!"
-    }
-  }
-}
-```
-
-### Dialog
-
-Dialog 基类的核心改造代码：
-
-```kotlin
-abstract class BaseBindingDialog<VB : ViewBinding>(
-  context: Context,
-  themeResId: Int,
-  private val inflate: (LayoutInflater) -> VB
-) : Dialog(context, themeResId) {
-
-  lateinit var binding: VB
-
-  constructor(context: Context, inflate: (LayoutInflater) -> VB) : this(context, 0, inflate)
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    binding = inflate(layoutInflater)
-    setContentView(binding.root)
-  }
-}
-```
-
-Dialog 基类改造后的使用示例：
-
-```kotlin
-class LoadingDialog(context: Context) : 
-  BaseBindingDialog<DialogLoadingBinding>(context, DialogLoadingBinding::inflate) {
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    binding.apply {
-      tvMessage.text = "Wait a minute..."
     }
   }
 }
