@@ -1,4 +1,4 @@
-[Kotlin](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E5%85%BC%E5%AE%B9-BRVAH-(Kotlin)) | Java
+Kotlin | [Java](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E5%85%BC%E5%AE%B9-BRVAH-(Java))
 
 因为这是个高频使用场景，所以单独进行了适配，可以在不影响原有的功能的情况下，直接兼容使用上 ViewBinding。
 
@@ -8,29 +8,24 @@
 implementation 'com.dylanc:viewbinding-brvah-ktx:1.1.0-alpha4'
 ```
 
-在适配器重写创建 BaseViewHolder 的方法，通过 BindingHolderUtil 将 holder 对象和 ViewBinding 类进行绑定。然后就能通过 BindingHolderUtil.getBinding() 方法来获取 binding 对象了。
+在适配器重写创建 BaseViewHolder 的方法，创建对象时调用 withBinding() 方法使其伴随一个 binding 对象。然后就能通过 holder.getViewBinding() 来使用 ViewBinding 了。
 
-```java
-public class FooAdapter extends BaseQuickAdapter<Foo, BaseViewHolder> {
+```kotlin
+class FooAdapter : BaseQuickAdapter<Foo, BaseViewHolder>(R.layout.item_foo) {
 
-  public FooAdapter() {
-    super(R.layout.item_foo);
+  override fun createBaseViewHolder(view: View): BaseViewHolder {
+    return super.createBaseViewHolder(view).withBinding { ItemFooBinding.bind(it) }
   }
 
-  @NotNull
-  @Override
-  protected BaseViewHolder createBaseViewHolder(@NotNull View view) {
-    return BindingHolderUtil.bind(super.createBaseViewHolder(view), ItemFooBinding::bind);
-  }
-
-  @Override
-  protected void convert(@NotNull BaseViewHolder holder, Foo foo) {
-    ItemFooBinding binding = BindingHolderUtil.getBinding(holder);
-    binding.foo.setText(foo.getValue());
+  override fun convert(holder: BaseViewHolder, item: Foo) {
+    holder.getViewBinding<ItemFooBinding>()
+      .apply {
+        tvFoo.text = item.value
+      }
   }
 }
 ```
 
-还可以自行封装一个 `BaseBindingQuickAdapter` 基类进行使用，能简化更多的代码。这里已有[使用反射](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Java)#baserecyclerviewadapterhelper)和[不使用反射](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Java)#baserecyclerviewadapterhelper-1)的基类代码供大家拷贝使用。
+还可以自行封装一个 `BaseBindingQuickAdapter` 基类进行使用，能简化更多的代码。这里已有[使用反射](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Kotlin)#baserecyclerviewadapterhelper)和[不使用反射](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Kotlin)#baserecyclerviewadapterhelper-1)的基类代码供大家拷贝使用。
 
 ps：查看 BRVAH 源码可知原本在创建 ViewHolder 时有使用反射，所以用反射进行封装只是替换了反射的内容，在性能上和原来的基本一样。
