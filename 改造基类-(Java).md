@@ -11,7 +11,7 @@
 添加依赖：
 
 ```gradle
-implementation 'com.dylanc:viewbinding-base-ktx:1.1.0-alpha4'
+implementation 'com.dylanc:viewbinding-base-ktx:1.1.0'
 ```
 
 改造的核心步骤：
