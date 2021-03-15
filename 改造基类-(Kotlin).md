@@ -98,8 +98,7 @@ class HomeFragment: BaseBindingFragment<FragmentHomeBinding>() {
 abstract class BaseBindingQuickAdapter<T, VB : ViewBinding>(layoutResId: Int = -1) :
   BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder<VB>>(layoutResId) {
 
-  override fun onCreateDefViewHolder(parent: ViewGroup, viewType: Int) =
-    BaseBindingHolder(inflateBindingWithGeneric<VB>(parent))
+  override fun createBaseViewHolder(view: View) = BaseBindingHolder(bindViewWithGeneric<VB>(view))
 
   class BaseBindingHolder<VB : ViewBinding>(val binding: VB) : BaseViewHolder(binding.root)
 }
@@ -237,13 +236,12 @@ class HomeFragment: BaseBindingFragment<FragmentHomeBinding>() {
 
 ```kotlin
 abstract class BaseBindingQuickAdapter<T, VB : ViewBinding>(
-  private val inflate: (LayoutInflater, ViewGroup, Boolean) -> VB,
+  private val bind: (View) -> VB,
   layoutResId: Int = -1
 ) :
   BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder<VB>>(layoutResId) {
 
-  override fun onCreateDefViewHolder(parent: ViewGroup, viewType: Int): BaseBindingHolder<VB> =
-    BaseBindingHolder(inflate(LayoutInflater.from(parent.context), parent, false))
+  override fun createBaseViewHolder(view: View) = BaseBindingHolder(bind(view))
 
   class BaseBindingHolder<VB : ViewBinding>(val binding: VB) : BaseViewHolder(binding.root)
 }
@@ -252,7 +250,7 @@ abstract class BaseBindingQuickAdapter<T, VB : ViewBinding>(
 封装后的使用示例：
 
 ```kotlin
-class FooAdapter : BaseBindingQuickAdapter<Foo, ItemFooBinding>(ItemFooBinding::inflate) {
+class FooAdapter : BaseBindingQuickAdapter<Foo, ItemFooBinding>(ItemFooBinding::bind) {
 
   override fun convert(holder: BaseBindingHolder<ItemFooBinding>, item: Foo) {
     holder.binding.apply {
