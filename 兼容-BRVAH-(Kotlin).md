@@ -13,10 +13,10 @@ implementation 'com.dylanc:viewbinding-brvah-ktx:1.1.0'
 ```kotlin
 class FooAdapter : BaseQuickAdapter<Foo, BaseViewHolder>(R.layout.item_foo) {
 
-  override fun createBaseViewHolder(view: View): BaseViewHolder {
-    return super.createBaseViewHolder(view).withBinding { ItemFooBinding.bind(it) }
+  override fun onCreateDefViewHolder(parent: ViewGroup, viewType: Int): BaseViewHolder {
+    return super.onCreateDefViewHolder(parent, viewType).withBinding { ItemFooBinding.bind(it) }
   }
-
+  
   override fun convert(holder: BaseViewHolder, item: Foo) {
     holder.getViewBinding<ItemFooBinding>()
       .apply {
