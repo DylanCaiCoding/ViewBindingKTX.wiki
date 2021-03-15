@@ -96,11 +96,17 @@ class HomeFragment: BaseBindingFragment<FragmentHomeBinding>() {
 
 ```kotlin
 abstract class BaseBindingQuickAdapter<T, VB : ViewBinding>(layoutResId: Int = -1) :
-  BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder<VB>>(layoutResId) {
+  BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder>(layoutResId) {
 
-  override fun createBaseViewHolder(view: View) = BaseBindingHolder(bindViewWithGeneric<VB>(view))
+  override fun onCreateDefViewHolder(parent: ViewGroup, viewType: Int) =
+    BaseBindingHolder(inflateBindingWithGeneric<VB>(parent))
 
-  class BaseBindingHolder<VB : ViewBinding>(val binding: VB) : BaseViewHolder(binding.root)
+  class BaseBindingHolder(private val binding: ViewBinding) : BaseViewHolder(binding.root) {
+    constructor(itemView: View) : this(ViewBinding { itemView })
+
+    @Suppress("UNCHECKED_CAST")
+    fun <VB : ViewBinding> getViewBinding() = binding as VB
+  }
 }
 ```
 
@@ -110,7 +116,7 @@ abstract class BaseBindingQuickAdapter<T, VB : ViewBinding>(layoutResId: Int = -
 class FooAdapter : BaseBindingQuickAdapter<Foo, ItemFooBinding>() {
 
   override fun convert(holder: BaseBindingHolder<ItemFooBinding>, item: Foo) {
-    holder.binding.apply {
+    holder.getViewBinding<ItemFooBinding>().apply {
       tvFoo.text = item.value
     }
   }
@@ -236,25 +242,31 @@ class HomeFragment: BaseBindingFragment<FragmentHomeBinding>() {
 
 ```kotlin
 abstract class BaseBindingQuickAdapter<T, VB : ViewBinding>(
-  private val bind: (View) -> VB,
+  private val inflate: (LayoutInflater, ViewGroup, Boolean) -> VB,
   layoutResId: Int = -1
 ) :
-  BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder<VB>>(layoutResId) {
+  BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder>(layoutResId) {
 
-  override fun createBaseViewHolder(view: View) = BaseBindingHolder(bind(view))
+  override fun onCreateDefViewHolder(parent: ViewGroup, viewType: Int) =
+    BaseBindingHolder(inflate(LayoutInflater.from(parent.context), parent, false))
 
-  class BaseBindingHolder<VB : ViewBinding>(val binding: VB) : BaseViewHolder(binding.root)
+  class BaseBindingHolder(private val binding: ViewBinding) : BaseViewHolder(binding.root) {
+    constructor(itemView: View) : this(ViewBinding { itemView })
+
+    @Suppress("UNCHECKED_CAST")
+    fun <VB : ViewBinding> getViewBinding() = binding as VB
+  }
 }
 ```
 
 封装后的使用示例：
 
 ```kotlin
-class FooAdapter : BaseBindingQuickAdapter<Foo, ItemFooBinding>(ItemFooBinding::bind) {
+class FooAdapter : BaseBindingQuickAdapter<Foo, ItemFooBinding>(ItemFooBinding::inflate) {
 
-  override fun convert(holder: BaseBindingHolder<ItemFooBinding>, item: Foo) {
-    holder.binding.apply {
-      foo.text = item.value
+  override fun convert(holder: BaseBindingHolder, item: Foo) {
+    holder.getViewBinding<ItemFooBinding>().apply {
+      tvFoo.text = item.value
     }
   }
 }
