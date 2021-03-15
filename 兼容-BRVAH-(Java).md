@@ -8,7 +8,7 @@
 implementation 'com.dylanc:viewbinding-brvah-ktx:1.1.0'
 ```
 
-在适配器重写创建 BaseViewHolder 的方法，通过 BindingHolderUtil 将 holder 和 binding 对象进行绑定。然后就能通过 BindingHolderUtil.getBinding() 方法来获取 binding 对象了。
+在适配器重写创建 BaseViewHolder 的方法，通过 BindingHolderUtil 将 holder 和 绑定类进行绑定。然后就能通过 BindingHolderUtil.getBinding() 方法来获取 binding 对象了。
 
 ```java
 public class FooAdapter extends BaseQuickAdapter<Foo, BaseViewHolder> {
@@ -20,13 +20,14 @@ public class FooAdapter extends BaseQuickAdapter<Foo, BaseViewHolder> {
   @NotNull
   @Override
   protected BaseViewHolder onCreateDefViewHolder(@NotNull ViewGroup parent, int viewType) {
-    return BindingHolderUtil.bind(super.createBaseViewHolder(parent, viewType), ItemFooBinding::bind);
+    BaseViewHolder holder = super.onCreateDefViewHolder(parent, viewType);
+    return BindingHolderUtil.bind(holder, ItemFooBinding::bind);
   }
 
   @Override
   protected void convert(@NotNull BaseViewHolder holder, Foo foo) {
     ItemFooBinding binding = BindingHolderUtil.getBinding(holder);
-    binding.foo.setText(foo.getValue());
+    binding.tvFoo.setText(foo.getValue());
   }
 }
 ```
