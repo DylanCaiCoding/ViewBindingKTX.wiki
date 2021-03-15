@@ -119,8 +119,8 @@ public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
 
   @NotNull
   @Override
-  protected BaseBindingHolder<VB> onCreateDefViewHolder(@NotNull ViewGroup parent, int viewType) {
-    return new BaseBindingHolder<>(ViewBindingUtil.inflateWithGeneric(this, parent));
+  protected BaseBindingHolder<VB> createBaseViewHolder(@NotNull View view) {
+    return new BaseBindingHolder<>(ViewBindingUtil.bindViewWithGeneric(this, view));
   }
 
   public static class BaseBindingHolder<B extends ViewBinding> extends BaseViewHolder {
@@ -138,7 +138,6 @@ public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
     }
   }
 }
-
 ```
 
 封装后的使用示例：
@@ -314,11 +313,11 @@ public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
 
   @NotNull
   @Override
-  protected BaseBindingHolder<VB> onCreateDefViewHolder(@NotNull ViewGroup parent, int viewType) {
-    return new BaseBindingHolder<>(onCreateViewBinding(LayoutInflater.from(parent.getContext()), parent));
+  protected BaseBindingHolder<VB> createBaseViewHolder(@NotNull View view) {
+    return new BaseBindingHolder<>(onCreateViewBinding(view));
   }
 
-  protected abstract VB onCreateViewBinding(@NonNull LayoutInflater inflater, @NonNull ViewGroup parent);
+  protected abstract VB onCreateViewBinding(@NonNull View view);
 
   public static class BaseBindingHolder<B extends ViewBinding> extends BaseViewHolder {
 
@@ -342,8 +341,8 @@ public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
 ```java
 public class FooAdapter extends BaseBindingQuickAdapter<Foo, ItemFooBinding> {
   @Override
-  protected ItemFooBinding onCreateViewBinding(@NonNull LayoutInflater inflater, @NonNull ViewGroup parent) {
-    return ItemFooBinding.inflate(inflater, parent, false);
+  protected ItemFooBinding onCreateViewBinding(@NonNull View view) {
+    return ItemFooBinding.bind(view);
   }
 
   @Override
