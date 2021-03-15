@@ -107,7 +107,7 @@ class HomeFragment extends BaseBindingFragment<FragmentHomeBinding> {
 
 ```java
 public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
-    extends BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder<VB>> {
+    extends BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder> {
 
   public BaseBindingQuickAdapter() {
     this(-1);
@@ -119,22 +119,28 @@ public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
 
   @NotNull
   @Override
-  protected BaseBindingHolder<VB> createBaseViewHolder(@NotNull View view) {
-    return new BaseBindingHolder<>(ViewBindingUtil.bindViewWithGeneric(this, view));
+  protected BaseBindingHolder onCreateDefViewHolder(@NotNull ViewGroup parent, int viewType) {
+    VB viewBinding = ViewBindingUtil.inflateWithGeneric(this, parent);
+    return new BaseBindingHolder(viewBinding);
   }
 
-  public static class BaseBindingHolder<B extends ViewBinding> extends BaseViewHolder {
+  public static class BaseBindingHolder extends BaseViewHolder {
 
-    private final B binding;
+    private final ViewBinding binding;
 
-    public BaseBindingHolder(@NotNull B binding) {
+    public BaseBindingHolder(@NotNull View view) {
+      this(() -> view);
+    }
+
+    public BaseBindingHolder(@NotNull ViewBinding binding) {
       super(binding.getRoot());
       this.binding = binding;
     }
 
-    @NotNull
-    public B getViewBinding() {
-      return binding;
+    @NonNull
+    @SuppressWarnings("unchecked")
+    public <VB extends ViewBinding> VB getViewBinding() {
+      return (VB) binding;
     }
   }
 }
@@ -147,7 +153,8 @@ class FooAdapter extends BaseBindingQuickAdapter<Foo, ItemFooBinding> {
 
   @Override
   public void convert(@NotNull BindingViewHolder<ItemFooBinding> holder, Foo item) {
-    holder.getBinding().tvFoo.setText(item.getValue());
+    ItemFooBinding binding = holder.getViewBinding();
+    binding.tvFoo.setText(item.getValue());
   }
 }
 ```
@@ -301,7 +308,7 @@ public class HomeFragment extends BaseBindingFragment<FragmentHomeBinding> {
 
 ```java
 public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
-    extends BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder<VB>> {
+    extends BaseQuickAdapter<T, BaseBindingQuickAdapter.BaseBindingHolder> {
 
   public BaseBindingQuickAdapter() {
     this(-1);
@@ -313,24 +320,29 @@ public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
 
   @NotNull
   @Override
-  protected BaseBindingHolder<VB> createBaseViewHolder(@NotNull View view) {
-    return new BaseBindingHolder<>(onCreateViewBinding(view));
+  protected BaseBindingHolder onCreateDefViewHolder(@NotNull ViewGroup parent, int viewType) {
+    return new BaseBindingHolder(onCreateViewBinding(LayoutInflater.from(parent.getContext()), parent));
   }
 
-  protected abstract VB onCreateViewBinding(@NonNull View view);
+  protected abstract VB onCreateViewBinding(@NonNull LayoutInflater inflater, @NonNull ViewGroup parent);
 
-  public static class BaseBindingHolder<B extends ViewBinding> extends BaseViewHolder {
+  public static class BaseBindingHolder extends BaseViewHolder {
 
-    private final B binding;
+    private final ViewBinding binding;
 
-    public BaseBindingHolder(@NotNull B binding) {
+    public BaseBindingHolder(@NotNull View view) {
+      this(() -> view);
+    }
+
+    public BaseBindingHolder(@NotNull ViewBinding binding) {
       super(binding.getRoot());
       this.binding = binding;
     }
 
     @NonNull
-    public B getViewBinding() {
-      return binding;
+    @SuppressWarnings("unchecked")
+    public <VB extends ViewBinding> VB getViewBinding() {
+      return (VB) binding;
     }
   }
 }
@@ -341,13 +353,14 @@ public abstract class BaseBindingQuickAdapter<T, VB extends ViewBinding>
 ```java
 public class FooAdapter extends BaseBindingQuickAdapter<Foo, ItemFooBinding> {
   @Override
-  protected ItemFooBinding onCreateViewBinding(@NonNull View view) {
-    return ItemFooBinding.bind(view);
+  protected ItemFooBinding onCreateViewBinding(@NonNull LayoutInflater inflater, @NonNull ViewGroup parent) {
+    return ItemFooBinding.inflate(inflater, parent, false);
   }
 
   @Override
-  public void convert(@NotNull BaseBindingHolder<ItemFooBinding> holder, Foo foo) {
-    holder.getBinding().tvFoo.setText(item.getValue());
+  protected void convert(@NotNull BaseBindingHolder holder, Foo item) {
+    ItemFooBinding binding = holder.getViewBinding();
+    binding.tvFoo.setText(item.getValue());
   }
 }
 ```
