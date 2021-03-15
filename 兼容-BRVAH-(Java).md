@@ -19,8 +19,8 @@ public class FooAdapter extends BaseQuickAdapter<Foo, BaseViewHolder> {
 
   @NotNull
   @Override
-  protected BaseViewHolder createBaseViewHolder(@NotNull View view) {
-    return BindingHolderUtil.bind(super.createBaseViewHolder(view), ItemFooBinding::bind);
+  protected BaseViewHolder onCreateDefViewHolder(@NotNull ViewGroup parent, int viewType) {
+    return BindingHolderUtil.bind(super.createBaseViewHolder(parent, viewType), ItemFooBinding::bind);
   }
 
   @Override
