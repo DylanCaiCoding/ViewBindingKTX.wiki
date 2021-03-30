@@ -32,8 +32,14 @@ binding.apply {
 val mergeBinding = LayoutMergeBinding.bind(binding.root)
 ```
 
-## 2. 使用拓展函数的方式出现了布局未加载出来的情况
+## 2. 为什么在 Fragment 使用 ViewBinding 时，要在 onDestroyView() 清理绑定对象？
 
-因为用了委托，所以用到 binding 对象时才会设置布局。对于这种不会第一时间用到 binding 对象的情况，比如点击按钮后才使用 binding 对象，可以在构造函数传入布局 id。
+因为 Fragment 的存在时间比其视图长，就是 onDestroyView() 把视图销毁了，Fragment 可能还没走 onDestroy()，此时绑定对象还持有着视图，而这个本该被释放回收的 View 在 onDestroyView() 后还存在内存中，并未及时的释放，这是不合理的。
+
+那么不释放会导致什么问题呢？其实大多数情况下不释放绑定对象也不会报错，个人目前想到的是未及时释放内存，在性能方面有一丢丢影响，不知道会不会还有其它隐患，后续遇到的话再进行补充。反正在 onDestroyView 释放了总没错，官方也是这么要求的。本库的 Fragment 拓展函数会按照官方要求自动释放绑定对象。
+
+## 3. 使用拓展函数的方式出现了布局未加载出来的情况
+
+因为委托会延时加载，只有用到了 binding 对象时才会设置布局。对于这种不会第一时间用到 binding 对象的情况，比如点击按钮后才使用 binding 对象，可以在构造函数传入布局 id 或者手动设置布局。
 
 这是用委托进行封装的一个不那么完美的地方，有的情况还需要用到布局 id。如果比较强迫症觉得用了绑定类就不应该再出现布局 id，二者应该只存在其一，那么可选择[改造基类](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Kotlin))的方式。
