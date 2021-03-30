@@ -34,9 +34,9 @@ val mergeBinding = LayoutMergeBinding.bind(binding.root)
 
 ## 2. 为什么在 Fragment 使用 ViewBinding 时，要在 onDestroyView() 清理绑定对象？
 
-因为 Fragment 的存在时间比其视图长，就是 onDestroyView() 把视图销毁了，Fragment 可能还没走 onDestroy()，此时绑定对象还持有着视图，而这个本该被释放回收的 View 在 onDestroyView() 后还存在内存中，并未及时的释放，这是不合理的。
+因为 Fragment 的存在时间比其视图长，就是 onDestroyView() 把视图销毁了，Fragment 可能还没走 onDestroy()，此时由于绑定对象还持有着视图，这个本该被释放回收的 View 在 onDestroyView() 后还存在内存中，并未及时的释放，这是不合理的。
 
-那么不释放会导致什么问题呢？其实大多数情况下不释放绑定对象也不会报错，个人目前想到的是未及时释放内存，在性能方面有一丢丢影响，不知道会不会还有其它隐患，后续遇到的话再进行补充。反正在 onDestroyView 释放了总没错，官方也是这么要求的。本库的 Fragment 拓展函数会按照官方要求自动释放绑定对象。
+那么不释放会导致什么问题呢？其实多数情况下不释放绑定对象也不会报错，个人目前想到的问题是未及时释放视图的内存，不知道会不会还有其它隐患，后续遇到的话再进行补充。反正在 onDestroyView 释放了总没错，官方也是这么要求的。本库的 Fragment 拓展函数会按照官方要求自动释放绑定对象。
 
 ## 3. 使用拓展函数的方式出现了布局未加载出来的情况
 
