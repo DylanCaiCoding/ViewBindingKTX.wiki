@@ -5,7 +5,7 @@ Kotlin | [Java](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E5%85%BC%
 首先添加依赖：
 
 ```gradle
-implementation 'com.dylanc:viewbinding-brvah-ktx:1.1.1'
+implementation 'com.dylanc:viewbinding-brvah-ktx:1.1.2'
 ```
 
 在适配器重写创建 BaseViewHolder 的方法，创建对象时调用 withBinding() 方法使其伴随一个 binding 对象。然后就能通过 holder.getViewBinding() 来使用 ViewBinding 了。
