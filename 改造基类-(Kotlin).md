@@ -9,7 +9,7 @@ Kotlin | [Java](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%
 添加依赖：
 
 ```gradle
-implementation 'com.dylanc:viewbinding-base-ktx:1.1.1'
+implementation 'com.dylanc:viewbinding-base-ktx:1.1.2'
 ```
 
 改造的核心步骤：
