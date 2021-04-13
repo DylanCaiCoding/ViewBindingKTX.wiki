@@ -1,17 +1,17 @@
 ## Kotlin
 
-[使用拓展函数](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/使用拓展函数)
+[使用拓展函数](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/使用拓展函数)
 
-[改造基类](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/改造基类-(Kotlin))
+[改造基类](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/改造基类-(Kotlin))
 
-[兼容 BRVAH](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/兼容-BRVAH-(Kotlin))
+[兼容 BRVAH](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/兼容-BRVAH-(Kotlin))
 
 ## Java
 
-[改造基类](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/改造基类-(Java))
+[改造基类](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/改造基类-(Java))
 
-[兼容 BRVAH](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/兼容-BRVAH-(Java))
+[兼容 BRVAH](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/兼容-BRVAH-(Java))
 
 ## 其它
 
-[Q&A](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/Q&A)
+[Q&A](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/Q&A)
