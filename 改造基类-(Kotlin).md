@@ -2,7 +2,7 @@ Kotlin | [Java](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%
 
 下面会带着大家用最少的代码改造自己的基类使其用上 ViewBinding。因为大家的基类封装方式各式各样，所以下面会讲改造步骤和核心的改造代码，主要都是把 binding 对象封装在基类里替换掉原来的布局 id。
 
-提供了使用反射和不使用反射的两种封装思路，后者需要在构造函数多传一个方法参数，使用的代码会更长。而且代码阅读性也更差，绝大多数人不知道为什么要这么来写。大家可以对比两者的用法后进行选择。个人更推荐用反射的方式封装改造，多一次反射的性能损耗可以忽略不计。
+提供了[使用反射](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Kotlin)#%E4%BD%BF%E7%94%A8%E5%8F%8D%E5%B0%84)和[不使用反射](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/%E6%94%B9%E9%80%A0%E5%9F%BA%E7%B1%BB-(Kotlin)#%E4%B8%8D%E4%BD%BF%E7%94%A8%E5%8F%8D%E5%B0%84)的两种封装思路，后者需要在构造函数多传一个方法参数，使用的代码会更长。而且代码阅读性也更差，绝大多数人不知道为什么要这么来写。大家可以对比两者的用法后进行选择。个人更推荐用反射的方式封装改造，多一次反射的性能损耗可以忽略不计。
 
 ## 使用反射
 
