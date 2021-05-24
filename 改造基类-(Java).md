@@ -11,7 +11,7 @@
 添加依赖：
 
 ```gradle
-implementation 'com.github.DylanCaiCoding.ViewBindingKTX:viewbinding-base:1.2.0'
+implementation 'com.github.DylanCaiCoding.ViewBindingKTX:viewbinding-base:1.2.1'
 ```
 
 改造的核心步骤：
