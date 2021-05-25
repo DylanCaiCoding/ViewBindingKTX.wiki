@@ -14,6 +14,4 @@
 
 ## 其它
 
-[推荐用法](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/推荐用法)
-
 [Q&A](https://github.com/DylanCaiCoding/ViewBindingKTX/wiki/Q&A)
