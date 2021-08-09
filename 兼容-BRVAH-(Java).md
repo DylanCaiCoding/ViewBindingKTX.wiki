@@ -5,7 +5,7 @@
 首先添加依赖：
 
 ```gradle
-implementation 'com.github.DylanCaiCoding.ViewBindingKTX:viewbinding-brvah:1.2.2'
+implementation 'com.github.DylanCaiCoding.ViewBindingKTX:viewbinding-brvah:1.2.3'
 ```
 
 在适配器重写创建 BaseViewHolder 的方法，通过 BindingHolderUtil 将 holder 和 绑定类进行绑定。然后就能通过 BindingHolderUtil.getBinding() 方法来获取 binding 对象了。
