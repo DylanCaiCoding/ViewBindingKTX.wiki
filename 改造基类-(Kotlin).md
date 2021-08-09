@@ -9,7 +9,7 @@ Kotlin | [Java](https://github.com/DylanCaiCoding/ViewBindingKtx/wiki/%E6%94%B9%
 添加依赖：
 
 ```gradle
-implementation 'com.github.DylanCaiCoding.ViewBindingKTX:viewbinding-base:1.2.2'
+implementation 'com.github.DylanCaiCoding.ViewBindingKTX:viewbinding-base:1.2.3'
 ```
 
 改造的核心步骤：
@@ -61,7 +61,7 @@ abstract class BaseBindingFragment<VB : ViewBinding> : Fragment() {
   val binding:VB get() = _binding!!
 
   override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-    _binding = inflateBindingWithGeneric(layoutInflater)
+    _binding = inflateBindingWithGeneric(layoutInflater, container, false)
     return binding.root
   }
 
@@ -221,7 +221,7 @@ abstract class BaseBindingFragment<VB : ViewBinding>(
 Fragment 基类改造后的使用示例：
 
 ```kotlin
-class HomeFragment: BaseBindingFragment<FragmentHomeBinding>() {
+class HomeFragment: BaseBindingFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
 
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
